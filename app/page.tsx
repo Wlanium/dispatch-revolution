@@ -7,7 +7,6 @@ import { FaTaxi, FaTruck, FaPlaneDeparture, FaMapMarkerAlt } from "react-icons/f
 
 const DispatcherMap = dynamic(() => import("./DispatcherMap"), { ssr: false });
 
-
 const Button = ({ children, href }: { children: React.ReactNode; href?: string }) => (
   <a
     href={href || "#"}
@@ -97,7 +96,6 @@ export default function Page() {
         <Button href="#kontakt">Jetzt Pilotpartner werden</Button>
       </section>
 
-      
       <section className="py-16 px-6 max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
         {[{
           icon: <FaTaxi size={36} />, title: "Taxi & Mietwagen", text: "KI-gestützte Tourenplanung, weniger Leerfahrten, zufriedene Fahrgäste. Du bleibst Chef über die Straße – mit Uschi als Copilotin."
