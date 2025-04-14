@@ -173,6 +173,7 @@ export default function Page() {
       </section>
 
       <script async src="https://plausible.io/js/script.js" data-domain="dispatch-revolution.vercel.app"></script>
+      
     </main>
   );
 }
