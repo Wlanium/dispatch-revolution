@@ -16,7 +16,7 @@ export const metadata = {
   title: "Dispatch Revolution 2025",
   description: "Smarter Dispatch für Taxi, Kurier, Shuttle – mit KI & Herz",
   icons: {
-    icon: "/favicon.ico",
+    icon: "/favicon.svg",
   },
 };
 
