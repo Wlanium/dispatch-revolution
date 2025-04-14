@@ -97,6 +97,30 @@ export default function Page() {
         <Button href="#kontakt">Jetzt Pilotpartner werden</Button>
       </section>
 
+      
+      <section className="py-16 px-6 max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
+        {[{
+          icon: <FaTaxi size={36} />, title: "Taxi & Mietwagen", text: "KI-gestützte Tourenplanung, weniger Leerfahrten, zufriedene Fahrgäste. Du bleibst Chef über die Straße – mit Uschi als Copilotin."
+        }, {
+          icon: <FaTruck size={36} />, title: "Kurier & Logistik", text: "Von Ersatzteilen bis Eilpost – wir planen deine Sprinter-Touren intelligent. Keine Leerrunden mehr, volle Kontrolle in Echtzeit."
+        }, {
+          icon: <FaPlaneDeparture size={36} />, title: "Flughafenshuttle", text: "Fixtermine, clevere Zuweisung, entspannte Fahrgäste. Dein Service hebt ab, bevor das Flugzeug startet."
+        }].map(({ icon, title, text }, i) => (
+          <motion.div
+            key={i}
+            className="bg-white/10 rounded-2xl shadow-md p-6 backdrop-blur"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: i * 0.2 }}
+          >
+            <div className="text-white mb-4">{icon}</div>
+            <h2 className="text-xl font-semibold mb-2">{title}</h2>
+            <p className="text-slate-200 text-sm leading-relaxed">{text}</p>
+          </motion.div>
+        ))}
+      </section>
+
       <section className="py-12 px-6 max-w-6xl mx-auto grid md:grid-cols-2 gap-6">
         <div>
           <h2 className="text-2xl font-semibold mb-4">🗺️ Dispatcher Live Map (Demo)</h2>
