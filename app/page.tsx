@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { FaTaxi, FaTruck, FaPlaneDeparture } from "react-icons/fa";
+import { FaTaxi, FaTruck, FaPlaneDeparture, FaMapMarkerAlt } from "react-icons/fa";
 
 const Button = ({ children, href }: { children: React.ReactNode; href?: string }) => (
   <a
@@ -15,17 +15,58 @@ const Button = ({ children, href }: { children: React.ReactNode; href?: string }
 
 function FlipClock() {
   const [time, setTime] = useState<string>(() => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
-
   useEffect(() => {
     const interval = setInterval(() => {
       setTime(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
     }, 10000);
     return () => clearInterval(interval);
   }, []);
-
   return (
     <div className="fixed top-4 left-4 bg-white/80 text-slate-800 rounded-md px-3 py-1 text-sm font-mono shadow-md backdrop-blur">
       🕒 {time}
+    </div>
+  );
+}
+
+function DispatcherSimulator() {
+  const [logs, setLogs] = useState<string[]>([]);
+  const [counter, setCounter] = useState(0);
+
+  const fakeTasks = [
+    "Neuer Fahrgast am Flughafen",
+    "Stornierung durch Kunde 420",
+    "Rollstuhltransport geplant",
+    "Dispatcher priorisiert Eilfahrt",
+    "Leerlauf in Zone Ost erkannt – Umverteilung gestartet",
+    "Pooling-Option aktiviert für Tour 17",
+    "Verspätung kompensiert durch Route B"
+  ];
+
+  const handleDispatch = () => {
+    const task = fakeTasks[Math.floor(Math.random() * fakeTasks.length)];
+    setLogs((prev) => [task, ...prev.slice(0, 4)]);
+    setCounter(counter + 1);
+  };
+
+  return (
+    <div className="bg-white/10 rounded-xl p-6 backdrop-blur text-left">
+      <h3 className="text-xl font-semibold mb-2 flex items-center gap-2">
+        <FaMapMarkerAlt /> Dispatcher-Simulator (Fake)
+      </h3>
+      <p className="text-sm mb-4 text-slate-300">
+        Simuliere Dispatcher-Entscheidungen per Klick – zur Demo oder als Gesprächs-Opener.
+      </p>
+      <button
+        onClick={handleDispatch}
+        className="mb-4 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded transition"
+      >
+        + Neue Dispo-Simulation starten
+      </button>
+      <ul className="text-sm space-y-1 text-slate-200">
+        {logs.map((log, i) => (
+          <li key={i}>• {log}</li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -76,6 +117,10 @@ export default function Page() {
             <p className="text-slate-200 text-sm leading-relaxed">{text}</p>
           </motion.div>
         ))}
+      </section>
+
+      <section className="py-16 px-6 max-w-3xl mx-auto">
+        <DispatcherSimulator />
       </section>
 
       <section className="text-center py-20 px-6" id="kontakt">
