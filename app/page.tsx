@@ -4,9 +4,9 @@ import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import dynamic from "next/dynamic";
 import { FaTaxi, FaTruck, FaPlaneDeparture, FaMapMarkerAlt } from "react-icons/fa";
-import FlybyVito from "./FlybyVito"
+import FlybyVito from "../components/FlybyVito"
 
-const DispatcherMap = dynamic(() => import("./DispatcherMap"), { ssr: false });
+const DispatcherMap = dynamic(() => import("../components/DispatcherMap"), { ssr: false });
 
 const Button = ({ children, href }: { children: React.ReactNode; href?: string }) => (
   <a
