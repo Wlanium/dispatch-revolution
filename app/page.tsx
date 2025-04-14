@@ -1,12 +1,17 @@
 "use client";
 
 import React from "react";
-import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-
 import { FaTaxi, FaTruck, FaPlaneDeparture } from "react-icons/fa";
 
-
+const Button = ({ children, href }: { children: React.ReactNode; href?: string }) => (
+  <a
+    href={href || "#"}
+    className="inline-block px-6 py-3 rounded-xl bg-blue-600 text-white hover:bg-blue-700 transition text-sm font-medium"
+  >
+    {children}
+  </a>
+);
 
 export default function Page() {
   return (
@@ -28,7 +33,7 @@ export default function Page() {
         >
           Für Taxiunternehmen, Kuriere und Flughafentransporte – smarter, schneller, effizienter.
         </motion.p>
-        <Button size="lg">Jetzt Pilotpartner werden</Button>
+        <Button href="#kontakt">Jetzt Pilotpartner werden</Button>
       </section>
 
       <section className="py-16 px-6 max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
@@ -54,7 +59,7 @@ export default function Page() {
         ))}
       </section>
 
-      <section className="text-center py-20 px-6">
+      <section className="text-center py-20 px-6" id="kontakt">
         <motion.h2
           className="text-3xl md:text-4xl font-bold mb-6"
           initial={{ opacity: 0, y: 20 }}
@@ -62,12 +67,38 @@ export default function Page() {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          Bereit für die Zukunft der Disposition?
+          Interesse an einer Zusammenarbeit?
         </motion.h2>
         <p className="text-slate-700 max-w-xl mx-auto mb-8">
-          Ob Taxi, Kurier oder Shuttle – mit Uschi AI planst du intelligenter, reagierst schneller und holst das Maximum aus deiner Flotte.
+          Schreib uns direkt eine Nachricht – oder trage dich als Pilotkunde ein.
         </p>
-        <Button size="lg">Demo anfragen</Button>
+        <form
+          action="https://formspree.io/f/mwkdjdle"
+          method="POST"
+          className="max-w-md mx-auto space-y-4 text-left"
+        >
+          <input
+            type="text"
+            name="name"
+            placeholder="Dein Name"
+            required
+            className="w-full p-3 rounded border border-slate-300"
+          />
+          <input
+            type="email"
+            name="email"
+            placeholder="Deine E-Mail"
+            required
+            className="w-full p-3 rounded border border-slate-300"
+          />
+          <textarea
+            name="message"
+            rows={4}
+            placeholder="Deine Nachricht oder Idee"
+            className="w-full p-3 rounded border border-slate-300"
+          ></textarea>
+          <Button>Abschicken</Button>
+        </form>
       </section>
     </main>
   );
