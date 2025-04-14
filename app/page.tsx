@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { FaTaxi, FaTruck, FaPlaneDeparture } from "react-icons/fa";
 
@@ -13,9 +13,28 @@ const Button = ({ children, href }: { children: React.ReactNode; href?: string }
   </a>
 );
 
+function FlipClock() {
+  const [time, setTime] = useState<string>(() => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTime(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+    }, 10000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <div className="fixed top-4 left-4 bg-white/80 text-slate-800 rounded-md px-3 py-1 text-sm font-mono shadow-md backdrop-blur">
+      🕒 {time}
+    </div>
+  );
+}
+
 export default function Page() {
   return (
-    <main className="bg-gradient-to-br from-slate-50 to-slate-200 text-slate-900">
+    <main className="bg-gradient-to-br from-slate-900 to-slate-700 text-white">
+      <FlipClock />
+
       <section className="min-h-screen flex flex-col justify-center items-center text-center px-6 py-20">
         <motion.h1
           className="text-4xl md:text-6xl font-extrabold mb-4"
@@ -26,7 +45,7 @@ export default function Page() {
           Dispatch Revolution 2025
         </motion.h1>
         <motion.p
-          className="text-lg md:text-xl text-slate-600 mb-8 max-w-2xl"
+          className="text-lg md:text-xl text-slate-300 mb-8 max-w-2xl"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.3 }}
@@ -46,15 +65,15 @@ export default function Page() {
         }].map(({ icon, title, text }, i) => (
           <motion.div
             key={i}
-            className="bg-white rounded-2xl shadow-md p-6"
+            className="bg-white/10 rounded-2xl shadow-md p-6 backdrop-blur"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: i * 0.2 }}
           >
-            <div className="text-primary mb-4">{icon}</div>
+            <div className="text-white mb-4">{icon}</div>
             <h2 className="text-xl font-semibold mb-2">{title}</h2>
-            <p className="text-slate-600 text-sm leading-relaxed">{text}</p>
+            <p className="text-slate-200 text-sm leading-relaxed">{text}</p>
           </motion.div>
         ))}
       </section>
@@ -69,7 +88,7 @@ export default function Page() {
         >
           Interesse an einer Zusammenarbeit?
         </motion.h2>
-        <p className="text-slate-700 max-w-xl mx-auto mb-8">
+        <p className="text-slate-300 max-w-xl mx-auto mb-8">
           Schreib uns direkt eine Nachricht – oder trage dich als Pilotkunde ein.
         </p>
         <form
@@ -82,24 +101,26 @@ export default function Page() {
             name="name"
             placeholder="Dein Name"
             required
-            className="w-full p-3 rounded border border-slate-300"
+            className="w-full p-3 rounded border border-slate-500 bg-slate-800 text-white"
           />
           <input
             type="email"
             name="email"
             placeholder="Deine E-Mail"
             required
-            className="w-full p-3 rounded border border-slate-300"
+            className="w-full p-3 rounded border border-slate-500 bg-slate-800 text-white"
           />
           <textarea
             name="message"
             rows={4}
             placeholder="Deine Nachricht oder Idee"
-            className="w-full p-3 rounded border border-slate-300"
+            className="w-full p-3 rounded border border-slate-500 bg-slate-800 text-white"
           ></textarea>
           <Button>Abschicken</Button>
         </form>
       </section>
+
+      <script async src="https://plausible.io/js/script.js" data-domain="dispatch-revolution.vercel.app"></script>
     </main>
   );
 }
