@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import dynamic from "next/dynamic";
 import { FaTaxi, FaTruck, FaPlaneDeparture, FaMapMarkerAlt } from "react-icons/fa";
+import FlybyVito from "./FlybyVito"
 
 const DispatcherMap = dynamic(() => import("./DispatcherMap"), { ssr: false });
 
@@ -74,6 +75,7 @@ function DispatcherSimulator() {
 export default function Page() {
   return (
     <main className="bg-gradient-to-br from-slate-900 to-slate-700 text-white">
+      <FlybyVito />
       <FlipClock />
 
       <section className="min-h-screen flex flex-col justify-center items-center text-center px-6 py-20">
@@ -175,5 +177,8 @@ export default function Page() {
       <script async src="https://plausible.io/js/script.js" data-domain="dispatch-revolution.vercel.app"></script>
       
     </main>
+
+
   );
+  
 }
