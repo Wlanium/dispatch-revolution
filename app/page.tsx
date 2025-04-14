@@ -2,6 +2,9 @@
 
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
+import "leaflet/dist/leaflet.css";
+import L from "leaflet";
 import { FaTaxi, FaTruck, FaPlaneDeparture, FaMapMarkerAlt } from "react-icons/fa";
 
 const Button = ({ children, href }: { children: React.ReactNode; href?: string }) => (
@@ -28,45 +31,46 @@ function FlipClock() {
   );
 }
 
-function DispatcherSimulator() {
-  const [logs, setLogs] = useState<string[]>([]);
-  const [counter, setCounter] = useState(0);
+function DispatcherMap() {
+  const [vehicles, setVehicles] = useState([
+    { id: 1, name: "Taxi Alpha", lat: 52.52, lng: 13.405, status: "verfügbar" },
+    { id: 2, name: "Sprinter Bravo", lat: 52.515, lng: 13.395, status: "unterwegs" },
+    { id: 3, name: "Airport Shuttle", lat: 52.51, lng: 13.42, status: "wartend" },
+  ]);
 
-  const fakeTasks = [
-    "Neuer Fahrgast am Flughafen",
-    "Stornierung durch Kunde 420",
-    "Rollstuhltransport geplant",
-    "Dispatcher priorisiert Eilfahrt",
-    "Leerlauf in Zone Ost erkannt – Umverteilung gestartet",
-    "Pooling-Option aktiviert für Tour 17",
-    "Verspätung kompensiert durch Route B"
-  ];
-
-  const handleDispatch = () => {
-    const task = fakeTasks[Math.floor(Math.random() * fakeTasks.length)];
-    setLogs((prev) => [task, ...prev.slice(0, 4)]);
-    setCounter(counter + 1);
-  };
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setVehicles((prev) =>
+        prev.map((v) => ({
+          ...v,
+          lat: v.lat + (Math.random() - 0.5) * 0.002,
+          lng: v.lng + (Math.random() - 0.5) * 0.002,
+        }))
+      );
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
-    <div className="bg-white/10 rounded-xl p-6 backdrop-blur text-left">
-      <h3 className="text-xl font-semibold mb-2 flex items-center gap-2">
-        <FaMapMarkerAlt /> Dispatcher-Simulator (Fake)
-      </h3>
-      <p className="text-sm mb-4 text-slate-300">
-        Simuliere Dispatcher-Entscheidungen per Klick – zur Demo oder als Gesprächs-Opener.
-      </p>
-      <button
-        onClick={handleDispatch}
-        className="mb-4 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded transition"
-      >
-        + Neue Dispo-Simulation starten
-      </button>
-      <ul className="text-sm space-y-1 text-slate-200">
-        {logs.map((log, i) => (
-          <li key={i}>• {log}</li>
+    <div className="h-[400px] rounded-xl overflow-hidden shadow-lg">
+      <MapContainer center={[52.52, 13.405]} zoom={13} scrollWheelZoom={false} className="h-full w-full z-0">
+        <TileLayer
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        />
+        {vehicles.map((v) => (
+          <Marker
+            key={v.id}
+            position={[v.lat, v.lng]}
+            icon={L.divIcon({ className: "bg-blue-600 text-white rounded-full px-2 py-1 text-xs", html: v.name })}
+          >
+            <Popup>
+              <strong>{v.name}</strong>
+              <br />Status: {v.status}
+            </Popup>
+          </Marker>
         ))}
-      </ul>
+      </MapContainer>
     </div>
   );
 }
@@ -96,31 +100,9 @@ export default function Page() {
         <Button href="#kontakt">Jetzt Pilotpartner werden</Button>
       </section>
 
-      <section className="py-16 px-6 max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
-        {[{
-          icon: <FaTaxi size={36} />, title: "Taxi & Mietwagen", text: "KI-gestützte Tourenplanung, weniger Leerfahrten, zufriedene Fahrgäste. Du bleibst Chef über die Straße – mit Uschi als Copilotin."
-        }, {
-          icon: <FaTruck size={36} />, title: "Kurier & Logistik", text: "Von Ersatzteilen bis Eilpost – wir planen deine Sprinter-Touren intelligent. Keine Leerrunden mehr, volle Kontrolle in Echtzeit."
-        }, {
-          icon: <FaPlaneDeparture size={36} />, title: "Flughafenshuttle", text: "Fixtermine, clevere Zuweisung, entspannte Fahrgäste. Dein Service hebt ab, bevor das Flugzeug startet."
-        }].map(({ icon, title, text }, i) => (
-          <motion.div
-            key={i}
-            className="bg-white/10 rounded-2xl shadow-md p-6 backdrop-blur"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.2 }}
-          >
-            <div className="text-white mb-4">{icon}</div>
-            <h2 className="text-xl font-semibold mb-2">{title}</h2>
-            <p className="text-slate-200 text-sm leading-relaxed">{text}</p>
-          </motion.div>
-        ))}
-      </section>
-
-      <section className="py-16 px-6 max-w-3xl mx-auto">
-        <DispatcherSimulator />
+      <section className="py-12 px-6 max-w-4xl mx-auto">
+        <h2 className="text-2xl font-semibold mb-4">🗺️ Dispatcher Live Map (Demo)</h2>
+        <DispatcherMap />
       </section>
 
       <section className="text-center py-20 px-6" id="kontakt">
