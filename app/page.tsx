@@ -2,10 +2,11 @@
 
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
-import "leaflet/dist/leaflet.css";
-import L from "leaflet";
+import dynamic from "next/dynamic";
 import { FaTaxi, FaTruck, FaPlaneDeparture, FaMapMarkerAlt } from "react-icons/fa";
+
+const DispatcherMap = dynamic(() => import("./DispatcherMap"), { ssr: false });
+
 
 const Button = ({ children, href }: { children: React.ReactNode; href?: string }) => (
   <a
@@ -31,46 +32,42 @@ function FlipClock() {
   );
 }
 
-function DispatcherMap() {
-  const [vehicles, setVehicles] = useState([
-    { id: 1, name: "Taxi Alpha", lat: 52.52, lng: 13.405, status: "verfügbar" },
-    { id: 2, name: "Sprinter Bravo", lat: 52.515, lng: 13.395, status: "unterwegs" },
-    { id: 3, name: "Airport Shuttle", lat: 52.51, lng: 13.42, status: "wartend" },
-  ]);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setVehicles((prev) =>
-        prev.map((v) => ({
-          ...v,
-          lat: v.lat + (Math.random() - 0.5) * 0.002,
-          lng: v.lng + (Math.random() - 0.5) * 0.002,
-        }))
-      );
-    }, 3000);
-    return () => clearInterval(interval);
-  }, []);
-
+function DispatcherSimulator() {
+  const [logs, setLogs] = useState<string[]>([]);
+  const [counter, setCounter] = useState(0);
+  const fakeTasks = [
+    "Neuer Fahrgast am Flughafen",
+    "Stornierung durch Kunde 420",
+    "Rollstuhltransport geplant",
+    "Dispatcher priorisiert Eilfahrt",
+    "Leerlauf in Zone Ost erkannt – Umverteilung gestartet",
+    "Pooling-Option aktiviert für Tour 17",
+    "Verspätung kompensiert durch Route B"
+  ];
+  const handleDispatch = () => {
+    const task = fakeTasks[Math.floor(Math.random() * fakeTasks.length)];
+    setLogs((prev) => [task, ...prev.slice(0, 4)]);
+    setCounter(counter + 1);
+  };
   return (
-    <div className="h-[400px] rounded-xl overflow-hidden shadow-lg">
-      <MapContainer center={[52.52, 13.405]} zoom={13} scrollWheelZoom={false} className="h-full w-full z-0">
-        <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-        />
-        {vehicles.map((v) => (
-          <Marker
-            key={v.id}
-            position={[v.lat, v.lng]}
-            icon={L.divIcon({ className: "bg-blue-600 text-white rounded-full px-2 py-1 text-xs", html: v.name })}
-          >
-            <Popup>
-              <strong>{v.name}</strong>
-              <br />Status: {v.status}
-            </Popup>
-          </Marker>
+    <div className="bg-white/10 rounded-xl p-6 backdrop-blur text-left">
+      <h3 className="text-xl font-semibold mb-2 flex items-center gap-2">
+        <FaMapMarkerAlt /> Dispatcher-Simulator (Fake)
+      </h3>
+      <p className="text-sm mb-4 text-slate-300">
+        Simuliere Dispatcher-Entscheidungen per Klick – zur Demo oder als Gesprächs-Opener.
+      </p>
+      <button
+        onClick={handleDispatch}
+        className="mb-4 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded transition"
+      >
+        + Neue Dispo-Simulation starten
+      </button>
+      <ul className="text-sm space-y-1 text-slate-200">
+        {logs.map((log, i) => (
+          <li key={i}>• {log}</li>
         ))}
-      </MapContainer>
+      </ul>
     </div>
   );
 }
@@ -100,9 +97,15 @@ export default function Page() {
         <Button href="#kontakt">Jetzt Pilotpartner werden</Button>
       </section>
 
-      <section className="py-12 px-6 max-w-4xl mx-auto">
-        <h2 className="text-2xl font-semibold mb-4">🗺️ Dispatcher Live Map (Demo)</h2>
-        <DispatcherMap />
+      <section className="py-12 px-6 max-w-6xl mx-auto grid md:grid-cols-2 gap-6">
+        <div>
+          <h2 className="text-2xl font-semibold mb-4">🗺️ Dispatcher Live Map (Demo)</h2>
+          <DispatcherMap />
+        </div>
+        <div>
+          <h2 className="text-2xl font-semibold mb-4">🧪 Dispatcher Simulator</h2>
+          <DispatcherSimulator />
+        </div>
       </section>
 
       <section className="text-center py-20 px-6" id="kontakt">
